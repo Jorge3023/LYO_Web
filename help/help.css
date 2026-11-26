@@ -168,3 +168,19 @@ html { scroll-behavior: smooth; }
   .atajos > span:nth-child(3n) { grid-column: 1 / -1; margin: 0 0 8px; }
   .marca { width: 18px; height: 18px; font-size: 11px; }
 }
+
+/* imagen del mando con su leyenda numerada */
+.mando-img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 6px; }
+.leyenda-mando { list-style: none; padding: 0; margin: 4px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 15px; line-height: 1.45; color: #2E3138; }
+.leyenda-mando li { display: flex; gap: 10px; align-items: flex-start; }
+.leyenda-mando .t { flex: 1; }
+.leyenda-mando li b { margin-right: 4px; }
+.leyenda-mando .n { flex: none; min-width: 24px; height: 22px; padding: 0 4px; box-sizing: border-box; border-radius: 11px; background: #1D1F24; color: #ECE8DE; font: 600 12px/22px 'IBM Plex Mono', monospace; text-align: center; }
+.leyenda-mando .g { flex: none; }
+.leyenda-mando .det { color: #5A5E66; }
+/* el árbol de carpetas sobre papel */
+.seccion > .arbol { background: #1D1F24; border-color: #1D1F24; color: #C9C4B8; max-width: 34em; }
+.seccion > .arbol .dir { color: #F2EDE1; }
+.seccion > .arbol .c { color: #8A8E96; }
+.nota-carpetas { margin: 6px 0 14px 40px; max-width: 360px; transform: rotate(-2deg); }
+@media (max-width: 720px) { .leyenda-mando { grid-template-columns: 1fr; } .nota-carpetas { margin-left: 0; } }

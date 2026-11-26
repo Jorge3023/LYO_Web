@@ -259,7 +259,16 @@
 <span class="k"><kbd>ENTER</kbd> <kbd>E</kbd></span><span class="m"></span><span>Reproducir (o clic).</span>
 <span class="k"><kbd>ESPACIO</kbd></span><span class="m"></span><span>Pausa.</span>
 </div>
-<p class="txt">Para escuchar tu propia música, pon archivos <b>.mp3</b>, <b>.ogg</b> o <b>.wav</b> en la carpeta <code>Musica</code> que está junto al juego (ver el esquema de la sección 07). El título y el artista salen de las etiquetas del archivo, o de su nombre si se llama <code>Artista - Título.mp3</code>.</p>
+<p class="txt">Para escuchar tu propia música, pon archivos <b>.mp3</b>, <b>.ogg</b> o <b>.wav</b> en la carpeta <code>Musica</code>, junto al juego. El título y el artista salen de las etiquetas del archivo, o de su nombre si se llama <code>Artista - Título.mp3</code>. Luego abre el reproductor (<kbd>M</kbd>) y pasa a <b>PLAYLIST</b>.</p>
+<pre class="arbol">
+<span class="dir">LYO/</span>              <span class="c">← la carpeta donde está el juego</span>
+├── LYO.exe
+├── <span class="dir">Musica/</span>       <span class="c">← aquí van tus canciones</span>
+└── <span class="dir">Archivos/</span>
+    ├── <span class="dir">Archivo 1/</span>
+    ├── <span class="dir">Archivo 2/</span>
+    └── <span class="dir">Archivo 3/</span></pre>
+<p class="nota nota-carpetas" role="note">¿y esas carpetas con el nombre de cada partida?<br>no están ahí de adorno. a veces les cabe algo más</p>
 </section>
 
 <!-- 07 -->
@@ -275,27 +284,6 @@
 </figure>
 <p class="txt">La partida <b>se guarda sola</b> en los puntos de guardado, al terminar una arena y, en el campus, cada cierto tiempo. <b>Continuar</b>, en el menú principal, te regresa al último. Antes de salir, el juego te pide confirmar.</p>
 <p class="txt">Hay tres ranuras de partida: <b>Archivo 1</b>, <b>Archivo 2</b> y <b>Archivo 3</b>. Cada una es una copia distinta del sujeto.</p>
-
-<!-- bloque "intruso": aparece como una inserción en verde, ajena al documento -->
-<div class="inserto" role="note" aria-label="Archivos externos">
-<p class="inserto-cab">▒░ archivos_externos.txt ░▒</p>
-<p>Algunos archivos se consiguen <b>fuera del juego</b>. Para usarlos, ponlos en la carpeta de la ranura donde los quieres:</p>
-<pre class="arbol">
-<span class="dir">LYO/</span>              <span class="c">← la carpeta donde está el juego</span>
-├── LYO.exe
-├── <span class="dir">Musica/</span>       <span class="c">← tus canciones (sección 06)</span>
-└── <span class="dir">Archivos/</span>
-    ├── <span class="dir">Archivo 1/</span>  <span class="c">← solo cuenta en la ranura Archivo 1</span>
-    ├── <span class="dir">Archivo 2/</span>
-    └── <span class="dir">Archivo 3/</span></pre>
-<ol>
-<li>Las carpetas <code>Archivos/Archivo N</code> se crean solas la primera vez que abres el menú del juego.</li>
-<li>Copia el archivo dentro de la carpeta con el <b>mismo nombre que la ranura</b> de tu partida.</li>
-<li>No hace falta cerrar el juego: lo nota mientras juegas.</li>
-<li>No lo abras para cambiarlo. Si su contenido cambia, deja de servir. El nombre sí puede cambiar.</li>
-<li>Un archivo en <code>Archivo 1</code> no hace nada en <code>Archivo 2</code>. Cada copia necesita el suyo.</li>
-</ol>
-</div>
 </section>
 
 <!-- 08 -->
@@ -304,52 +292,25 @@
 <p class="txt">Se puede usar un mando de Xbox, de PlayStation o cualquier mando genérico. Los botones que aparecen en pantalla cambian según lo último que tocaste: si mueves el mouse, verás teclas; si tocas el mando, verás botones.</p>
 
 <figure class="fig ancha mando-fig">
-<div class="mando-scroll">
-<svg viewBox="0 0 900 330" role="img" aria-label="Esquema del mando con lo que hace cada botón">
-<g transform="translate(130 0)">
-<!-- cuerpo -->
-<path d="M190 92 Q320 72 450 92 Q520 100 548 170 Q578 250 548 282 Q520 300 488 262 L452 220 Q320 206 188 220 L152 262 Q120 300 92 282 Q62 250 92 170 Q120 100 190 92 Z" class="cuerpo"/>
-<!-- gatillos y bumpers -->
-<rect x="176" y="34" width="56" height="26" rx="10" class="pieza"/><text x="204" y="52" class="pz-t" text-anchor="middle">LT</text>
-<rect x="408" y="34" width="56" height="26" rx="10" class="pieza"/><text x="436" y="52" class="pz-t" text-anchor="middle">RT</text>
-<rect x="160" y="64" width="80" height="20" rx="9" class="pieza"/><text x="200" y="79" class="pz-t" text-anchor="middle">LB</text>
-<rect x="400" y="64" width="80" height="20" rx="9" class="pieza"/><text x="440" y="79" class="pz-t" text-anchor="middle">RB</text>
-<!-- sticks -->
-<circle cx="190" cy="150" r="26" class="pieza"/><circle cx="190" cy="150" r="14" class="hueco"/>
-<circle cx="390" cy="216" r="26" class="pieza"/><circle cx="390" cy="216" r="14" class="hueco"/>
-<!-- cruceta -->
-<path d="M240 196 h16 v-16 h16 v16 h16 v16 h-16 v16 h-16 v-16 h-16 Z" class="pieza"/>
-<!-- View y Menu -->
-<circle cx="286" cy="150" r="10" class="pieza"/><circle cx="354" cy="150" r="10" class="pieza"/>
-<!-- botones de cara -->
-<circle cx="452" cy="176" r="15" class="bt-a"/><text x="452" y="181" class="bt-t" text-anchor="middle">A</text>
-<circle cx="482" cy="148" r="15" class="bt-b"/><text x="482" y="153" class="bt-t" text-anchor="middle">B</text>
-<circle cx="422" cy="148" r="15" class="bt-x"/><text x="422" y="153" class="bt-t" text-anchor="middle">X</text>
-<circle cx="452" cy="120" r="15" class="bt-y"/><text x="452" y="125" class="bt-t" text-anchor="middle">Y</text>
-<!-- rótulos a la izquierda (terminan en x = 40) -->
-<g class="callout">
-<path d="M286 140 V22 H40"/><text x="-124" y="27">View · objetos</text>
-<path d="M176 47 H40"/><text x="-124" y="52">LT · desviar</text>
-<path d="M160 74 H40"/><text x="-124" y="79">LB · moneda</text>
-<path d="M164 150 H40"/><text x="-124" y="148">stick · moverse</text><text x="-124" y="165" class="sub">pulsarlo: correr</text>
-<path d="M248 220 L210 300 H40"/><text x="-124" y="298">cruceta · consumibles</text><text x="-124" y="315" class="sub">←1  →2  ↑3  ↓4</text>
-</g>
-<!-- rótulos a la derecha (empiezan en x = 600) -->
-<g class="callout der">
-<path d="M354 140 V22 H600"/><text x="764" y="27">Menu · pausa</text>
-<path d="M464 47 H600"/><text x="764" y="52">RT · disparar</text>
-<path d="M480 74 H600"/><text x="764" y="79">RB · comprar y usar</text>
-<path d="M467 120 L520 108 H600"/><text x="764" y="113">Y · interactuar</text>
-<path d="M497 148 H600"/><text x="764" y="153">B · agacharse / volver</text>
-<path d="M430 162 L470 196 H600"/><text x="764" y="194">X · recargar</text><text x="764" y="211" class="sub">mantener: volver al guardado</text>
-<path d="M452 191 L560 246 H600"/><text x="764" y="251">A · saltar / aceptar</text>
-<path d="M416 216 L450 296 H600"/><text x="764" y="294">stick · mirar</text><text x="764" y="311" class="sub">pulsarlo: agacharse</text>
-</g>
-</g>
-</svg>
-</div>
-<figcaption>Distribución del mando. Es la misma en cualquier mando: solo cambia el nombre de los botones.</figcaption>
+<img src="img/mando.webp" alt="Mando de Xbox visto de frente con sus partes numeradas del 1 al 11 y los botones Y, B, X y A" width="794" height="445" class="mando-img">
+<figcaption>Qué hace cada parte del mando. Los gatillos LT y RT están detrás de 2 y 7.</figcaption>
 </figure>
+<ul class="leyenda-mando">
+<li><span class="n">1</span><span class="t"><b>Stick izquierdo:</b> moverse. Púlsalo una vez para correr.</span></li>
+<li><span class="n">2</span><span class="t"><b>LB:</b> lanzar la moneda. <span class="det">Detrás, <b>LT</b>: desviar.</span></span></li>
+<li><span class="n">3</span><span class="t"><b>View:</b> tus objetos.</span></li>
+<li><span class="n">4</span><span class="t"><b>Botón Xbox:</b> no se usa en el juego.</span></li>
+<li><span class="n">5</span><span class="t"><b>Compartir:</b> no se usa en el juego.</span></li>
+<li><span class="n">6</span><span class="t"><b>Menu:</b> pausa.</span></li>
+<li><span class="n">7</span><span class="t"><b>RB:</b> comprar y usar. <span class="det">Detrás, <b>RT</b>: disparar.</span></span></li>
+<li><span class="n">8</span><span class="t"><b>Cruceta:</b> consumibles. ← 1 · → 2 · ↑ 3 · ↓ 4.</span></li>
+<li><span class="n">9 10</span><span class="t"><b>Conectores</b> (audífonos y cable).</span></li>
+<li><span class="n">11</span><span class="t"><b>Stick derecho:</b> mirar. Púlsalo para agacharte.</span></li>
+<li><i class="g g-y">Y</i><span class="t"><b>Interactuar:</b> puertas, la TV, tomar y comprar.</span></li>
+<li><i class="g g-b">B</i><span class="t"><b>Agacharse</b> (corriendo: deslizarse) y volver en los menús.</span></li>
+<li><i class="g g-x">X</i><span class="t"><b>Recargar.</b> Mantenido: volver al último punto de guardado.</span></li>
+<li><i class="g g-a">A</i><span class="t"><b>Saltar</b> y aceptar en los menús.</span></li>
+</ul>
 
 <div class="tabla-mando" role="table" aria-label="Botones del mando">
 <div class="fila-m cab" role="row"><span role="columnheader">Acción</span><span role="columnheader">Xbox</span><span role="columnheader">PlayStation</span></div>

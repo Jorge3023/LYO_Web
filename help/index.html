@@ -8,7 +8,7 @@
 <title>Halcyon · Manual del sujeto</title>
 <link rel="icon" href="../assets/caras/feliz.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="help.css">
 </head>
 <body>
@@ -25,15 +25,59 @@
 <div>
 <p class="emisor">HALCYON CORPORATION · DIVISIÓN DE CONTINUIDAD</p>
 <h1>Manual del sujeto</h1>
-<p class="meta">Documento HX-048 · Revisión 4 · Distribución: personal autorizado</p>
+<p class="meta">Documento HX-048 · Revisión 5 · Distribución: personal autorizado</p>
 </div>
 <p class="sello" aria-label="Sello: uso interno">USO<br>INTERNO</p>
 </header>
 
 <p class="nota nota-arriba" role="note">si estás leyendo esto, funcionó :)<br>me colé en su página. léelo rápido</p>
 
-<section class="seccion">
-<h2><span class="num">01</span> Desplazamiento</h2>
+<!-- índice: cada enlace baja a su sección -->
+<nav class="indice" aria-label="Contenido">
+<a href="#pantalla">00 · En pantalla</a>
+<a href="#moverse">01 · Moverse</a>
+<a href="#paredes">02 · Paredes</a>
+<a href="#manos">03 · Disparar y desviar</a>
+<a href="#tienda">04 · Interactuar y comprar</a>
+<a href="#objetos">05 · Objetos</a>
+<a href="#musica">06 · Música</a>
+<a href="#pausa">07 · Pausa y guardado</a>
+<a href="#mando">08 · Con mando</a>
+<a href="#unidad">09 · La unidad</a>
+</nav>
+
+<p class="leyenda-botones">Cada acción indica la tecla <kbd>E</kbd> y, a su lado, el botón del mando <i class="g g-y">Y</i>. Los botones del mando están dibujados como en el juego (Xbox); la equivalencia con PlayStation está en la sección 08.</p>
+
+<!-- 00: la interfaz, señalada con números sobre una captura -->
+<section class="seccion" id="pantalla">
+<h2><span class="num">00</span> Lo que ves en pantalla</h2>
+<figure class="captura hud">
+<div class="hud-marco">
+<img src="img/parry.webp" alt="Captura del juego con la interfaz: objetos arriba a la izquierda, vida arriba al centro, la TV abajo a la izquierda, consumibles, fragmentos y balas abajo a la derecha" loading="lazy" width="960" height="440">
+<span class="marca" style="left:15%;top:4.5%">1</span>
+<span class="marca" style="left:60%;top:3.5%">2</span>
+<span class="marca" style="left:53.5%;top:51%">3</span>
+<span class="marca" style="left:12%;top:88%">4</span>
+<span class="marca" style="left:89.5%;top:76%">5</span>
+<span class="marca" style="left:91.5%;top:88.5%">6</span>
+<span class="marca" style="left:81%;top:94.5%">7</span>
+</div>
+<figcaption>Captura del sujeto durante una prueba de desvío.</figcaption>
+</figure>
+<ol class="lista-hud">
+<li><b>Objetos.</b> Cinco espacios. El orden en que los acomodas importa.</li>
+<li><b>Vida.</b> Si recibes un golpe, tiembla y los bordes de la pantalla se ponen rojos. Por debajo de una cuarta parte, la imagen empieza a fallar. En una pelea contra un jefe, tu barra baja y arriba aparece la del jefe.</li>
+<li><b>Mira.</b> El punto del centro. Lo que esté sobre él es lo que disparas, tomas o compras.</li>
+<li><b>Unidad de estabilización.</b> Su cara cambia según lo que pase. Ver sección 09.</li>
+<li><b>Consumibles.</b> Dos espacios, numerados. Se usan con las teclas de número.</li>
+<li><b>Fragmentos.</b> El dinero. Se gastan en la tienda.</li>
+<li><b>Balas.</b> El revólver tiene 12. El número grande es lo que queda en el tambor.</li>
+</ol>
+</section>
+
+<!-- 01 -->
+<section class="seccion" id="moverse">
+<h2><span class="num">01</span> Moverse</h2>
 <div class="fila">
 <figure class="fig">
 <svg viewBox="0 0 220 150" role="img" aria-label="Teclas W, A, S y D">
@@ -44,30 +88,7 @@
 <rect x="140" y="78" width="56" height="56" rx="8" class="tecla"/><text x="168" y="114" class="tecla-t">D</text>
 </g>
 </svg>
-<figcaption>Caminar</figcaption>
-</figure>
-<figure class="fig">
-<svg viewBox="0 0 220 150" role="img" aria-label="Barra espaciadora y Shift">
-<g font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle">
-<rect x="14" y="20" width="192" height="44" rx="8" class="tecla"/><text x="110" y="48" class="tecla-t">ESPACIO · saltar</text>
-<rect x="14" y="84" width="110" height="44" rx="8" class="tecla"/><text x="69" y="112" class="tecla-t">SHIFT</text>
-<text x="168" y="112" class="tecla-t">correr</text>
-</g>
-</svg>
-<figcaption>Saltar y correr</figcaption>
-</figure>
-<figure class="fig">
-<svg viewBox="0 0 220 150" role="img" aria-label="Ctrl o C para agacharse; corriendo, para deslizarse">
-<g font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle">
-<rect x="14" y="20" width="80" height="44" rx="8" class="tecla"/><text x="54" y="48" class="tecla-t">CTRL</text>
-<text x="110" y="48" class="tecla-t">o</text>
-<rect x="126" y="20" width="44" height="44" rx="8" class="tecla"/><text x="148" y="48" class="tecla-t">C</text>
-<text x="110" y="92" class="rotulo-g">agacharse</text>
-<path d="M30 122 H150" class="ruta"/><path d="M150 116 l12 6 -12 6" class="linea"/>
-<text x="190" y="127" class="rotulo-g">x3</text>
-</g>
-</svg>
-<figcaption>Agacharse y deslizarse</figcaption>
+<figcaption>Caminar (también con las flechas)</figcaption>
 </figure>
 <figure class="fig">
 <svg viewBox="0 0 220 150" role="img" aria-label="Mouse: mover para mirar">
@@ -77,44 +98,38 @@
 </svg>
 <figcaption>Mirar alrededor</figcaption>
 </figure>
-</div>
-<p class="txt">Corriendo, agáchate para deslizarte sin perder velocidad. Se pueden encadenar tres seguidos; la barra de abajo se rellena sola. Saltar desde el deslizamiento conserva todo el impulso.</p>
-</section>
-
-<section class="seccion">
-<h2><span class="num">02</span> Las dos manos</h2>
-<div class="fila">
-<figure class="fig ancha">
-<svg viewBox="0 0 460 170" role="img" aria-label="Clic izquierdo dispara con la mano derecha; clic derecho desvía con la mano izquierda">
-<!-- mouse -->
-<rect x="196" y="20" width="68" height="112" rx="34" class="tecla"/>
-<path d="M196 54 A34 34 0 0 1 230 20 V66 H196 Z" class="boton-izq"/>
-<path d="M264 54 A34 34 0 0 0 230 20 V66 H264 Z" class="boton-der"/>
-<line x1="230" y1="20" x2="230" y2="66" class="linea"/>
-<!-- izquierda: desvío -->
-<path d="M150 46 C120 46 110 60 96 74" class="flecha"/>
-<text x="100" y="30" class="rotulo" text-anchor="middle">CLIC IZQUIERDO</text>
-<text x="100" y="150" class="rotulo-g" text-anchor="middle">mano derecha · disparar</text>
-<circle cx="60" cy="98" r="22" class="arma"/><line x1="60" y1="98" x2="16" y2="98" class="disparo"/><line x1="16" y1="98" x2="4" y2="98" class="disparo"/>
-<!-- derecha: desvío -->
-<path d="M310 46 C340 46 350 60 364 74" class="flecha"/>
-<text x="370" y="30" class="rotulo" text-anchor="middle">CLIC DERECHO</text>
-<text x="370" y="150" class="rotulo-g" text-anchor="middle">mano izquierda · desviar</text>
-<path d="M392 78 a26 26 0 0 1 0 44" class="escudo"/>
-<path d="M452 86 L396 98" class="bala"/><path d="M396 98 L446 120" class="bala-rebote"/>
+<figure class="fig">
+<svg viewBox="0 0 220 150" role="img" aria-label="Deslizarse: correr y agacharse; hasta tres seguidos">
+<g font-family="IBM Plex Mono, monospace" text-anchor="middle">
+<path d="M18 112 H90" class="ruta"/>
+<path d="M90 112 H196" class="linea" stroke-dasharray="2 5"/>
+<path d="M190 106 l10 6 -10 6" class="linea"/>
+<text x="54" y="98" class="rotulo-g">corriendo</text>
+<text x="146" y="98" class="rotulo-g">+ agacharse</text>
+<g class="cargas"><rect x="62" y="24" width="28" height="10" rx="2"/><rect x="96" y="24" width="28" height="10" rx="2"/><rect x="130" y="24" width="28" height="10" rx="2"/></g>
+<text x="110" y="56" class="rotulo-g">3 cargas · se rellenan solas</text>
+</g>
 </svg>
-<figcaption>Dispara con la derecha. Con la izquierda, devuelve lo que te lanzan.</figcaption>
+<figcaption>Deslizarse</figcaption>
 </figure>
 </div>
 <div class="atajos">
-<kbd>R</kbd><span>Recargar. El revólver tiene 12 balas.</span>
-<kbd>mantener R</kbd><span>Volver al último punto de guardado. En una arena, la oleada empieza de nuevo.</span>
+<span class="k"><kbd>ESPACIO</kbd></span><span class="m"><i class="g g-a">A</i></span><span>Saltar.</span>
+<span class="k"><kbd>SHIFT</kbd></span><span class="m"><i class="g g-stick">L</i></span><span>Correr mientras lo mantienes. Con mando, pulsa el stick izquierdo una vez: sigues corriendo hasta que lo sueltas.</span>
+<span class="k"><kbd>CTRL</kbd> <kbd>C</kbd></span><span class="m"><i class="g g-b">B</i> <i class="g g-stick">R</i></span><span>Agacharse. Si vas corriendo, te deslizas.</span>
+<span class="k"><kbd>MOUSE</kbd></span><span class="m"><i class="g g-stick">R</i></span><span>Mirar.</span>
 </div>
-<p class="txt">Un desvío a tiempo regresa el proyectil a quien lo disparó. Un desvío tarde no sirve de nada.</p>
+<p class="txt">El deslizamiento conserva tu velocidad y le da un pequeño impulso. Puedes encadenar <b>tres seguidos</b>; la barra de abajo al centro muestra cuántos te quedan y se rellena sola en unos segundos. <b>Saltar mientras te deslizas</b> conserva todo el impulso: es la forma más rápida de moverse. Si aterrizas con agacharse presionado, el deslizamiento empieza solo.</p>
+<figure class="captura">
+<img src="img/azotea.webp" alt="Las azoteas al atardecer, vistas desde la orilla de un edificio" loading="lazy" width="960" height="540">
+<figcaption>Zona de entrenamiento: azoteas. Aquí se aprende a moverse antes de pelear.</figcaption>
+</figure>
+<p class="nota nota-baile" role="note">presiona O sin moverte.<br>no preguntes</p>
 </section>
 
-<section class="seccion">
-<h2><span class="num">03</span> Superficies verticales</h2>
+<!-- 02 -->
+<section class="seccion" id="paredes">
+<h2><span class="num">02</span> Superficies verticales</h2>
 <div class="fila">
 <figure class="fig ancha">
 <svg viewBox="0 0 460 170" role="img" aria-label="Vista desde arriba: el sujeto corre por una pared, salta a la de enfrente y sigue">
@@ -126,66 +141,247 @@
 <text x="300" y="116" class="rotulo-g" text-anchor="middle">1.6 s</text>
 <text x="252" y="88" class="rotulo" text-anchor="middle">salta</text>
 </svg>
-<figcaption>Corre por la pared. Antes de caer, salta a otra y el tiempo vuelve a empezar.</figcaption>
+<figcaption>Vista desde arriba. Corre por la pared; antes de caer, salta a otra y el tiempo vuelve a empezar.</figcaption>
 </figure>
 </div>
-<p class="txt">No se puede volver a la misma pared sin antes tocar otra o el suelo. En el aire, <b>ESPACIO</b> contra una pared te impulsa hacia el otro lado (hasta tres veces antes de aterrizar).</p>
+<ol class="pasos">
+<li><b>Engancharte:</b> salta hacia una pared yendo rápido. La cámara se inclina: ya estás corriendo por ella.</li>
+<li><b>Aguantar:</b> puedes seguir por la misma pared hasta <b>1.6 segundos</b>. Después caes.</li>
+<li><b>Saltar a otra:</b> <kbd>ESPACIO</kbd> <i class="g g-a">A</i> te lanza hacia el lado contrario. Si llegas a otra pared, el tiempo empieza de nuevo.</li>
+<li><b>Rebotar:</b> en el aire, <kbd>ESPACIO</kbd> pegado a una pared (sin correr por ella) te impulsa hacia afuera. Hasta <b>tres rebotes</b> antes de tocar el suelo.</li>
+</ol>
+<p class="txt">No puedes volver a la misma pared sin antes tocar otra o el suelo. Algunas zonas no permiten correr por las paredes ni deslizarse.</p>
 </section>
 
-<section class="seccion">
-<h2><span class="num">04</span> Objetos y entorno</h2>
+<!-- 03 -->
+<section class="seccion" id="manos">
+<h2><span class="num">03</span> Las dos manos</h2>
+<div class="fila">
+<figure class="fig ancha">
+<svg viewBox="0 0 460 170" role="img" aria-label="Clic izquierdo dispara con la mano derecha; clic derecho desvía con la mano izquierda">
+<rect x="196" y="20" width="68" height="112" rx="34" class="tecla"/>
+<path d="M196 54 A34 34 0 0 1 230 20 V66 H196 Z" class="boton-izq"/>
+<path d="M264 54 A34 34 0 0 0 230 20 V66 H264 Z" class="boton-der"/>
+<line x1="230" y1="20" x2="230" y2="66" class="linea"/>
+<path d="M150 46 C120 46 110 60 96 74" class="flecha"/>
+<text x="100" y="30" class="rotulo" text-anchor="middle">CLIC IZQUIERDO · RT</text>
+<text x="100" y="150" class="rotulo-g" text-anchor="middle">mano derecha · disparar</text>
+<circle cx="60" cy="98" r="22" class="arma"/><line x1="60" y1="98" x2="16" y2="98" class="disparo"/><line x1="16" y1="98" x2="4" y2="98" class="disparo"/>
+<path d="M310 46 C340 46 350 60 364 74" class="flecha"/>
+<text x="370" y="30" class="rotulo" text-anchor="middle">CLIC DERECHO · LT</text>
+<text x="370" y="150" class="rotulo-g" text-anchor="middle">mano izquierda · desviar</text>
+<path d="M392 78 a26 26 0 0 1 0 44" class="escudo"/>
+<path d="M452 86 L396 98" class="bala"/><path d="M396 98 L446 120" class="bala-rebote"/>
+</svg>
+<figcaption>Dispara con la derecha. Con la izquierda, devuelve lo que te lanzan.</figcaption>
+</figure>
+</div>
 <div class="atajos">
-<kbd>E</kbd><span>Interactuar: puertas, la TV, comprar en la tienda.</span>
-<kbd>Q</kbd><span>Comprar y usar en el momento.</span>
-<kbd>F</kbd><span>Lanzar la moneda sobre un objeto del mostrador.</span>
-<kbd>1 · 2 · 3 · 4</kbd><span>Consumibles.</span>
-<kbd>TAB</kbd><span>Tus objetos. Lo que cargas pasa contigo de un nivel a otro.</span>
-<kbd>M</kbd><span>Reproductor de música.</span>
-<kbd>ESC</kbd><span>Pausa. La partida se guarda sola en ciertos puntos.</span>
+<span class="k"><kbd>CLIC IZQ.</kbd></span><span class="m"><i class="g g-gat">RT</i></span><span>Disparar el revólver.</span>
+<span class="k"><kbd>CLIC DER.</kbd></span><span class="m"><i class="g g-gat">LT</i></span><span>Desviar (parry). Un desvío a tiempo regresa el proyectil a quien lo disparó; uno tarde no sirve de nada.</span>
+<span class="k"><kbd>R</kbd></span><span class="m"><i class="g g-x">X</i></span><span>Recargar. El revólver tiene <b>12 balas</b>; abajo a la derecha ves las que quedan.</span>
+<span class="k"><kbd>mantener R</kbd></span><span class="m"><i class="g g-x">X</i> <small>mantener</small></span><span>Volver al último punto de guardado. Arriba a la derecha aparece una flecha circular que se llena en <b>1 segundo</b>; si sueltas antes, solo recargas. En una arena, la oleada empieza de nuevo.</span>
+</div>
+<div class="par-capturas">
+<figure class="captura">
+<img src="img/parry.webp" alt="La mano izquierda abierta frente a un orbe azul que viene hacia el sujeto" loading="lazy" width="960" height="440">
+<figcaption>Desvío: la mano izquierda se abre justo cuando llega el orbe.</figcaption>
+</figure>
+<figure class="captura">
+<img src="img/recarga.webp" alt="El revólver en la mano con 9 balas restantes en el contador" loading="lazy" width="960" height="540">
+<figcaption>Abajo a la derecha: balas en el tambor (aquí, 9 de 12).</figcaption>
+</figure>
+</div>
+<div class="icono-r">
+<img src="img/reinicio_r.webp" alt="Ícono de flecha circular que se llena de turquesa a azul" width="80" height="80" loading="lazy">
+<p>Este ícono se llena mientras mantienes <kbd>R</kbd>. Cuando se completa, la pantalla se funde a negro y vuelves al último punto de guardado.</p>
+</div>
+<p class="txt">Si caes en una pelea contra un jefe, tienes <b>10 segundos</b> para reintentar: presiona <kbd>ENTER</kbd> o espera a que la cuenta llegue a cero.</p>
+</section>
+
+<!-- 04 -->
+<section class="seccion" id="tienda">
+<h2><span class="num">04</span> Interactuar y comprar</h2>
+<div class="atajos">
+<span class="k"><kbd>E</kbd></span><span class="m"><i class="g g-y">Y</i></span><span>Interactuar: abrir puertas, hablar con la TV, tomar objetos, comprar. Mira la cosa (que quede bajo el punto del centro) y presiona.</span>
+<span class="k"><kbd>Q</kbd></span><span class="m"><i class="g g-gat">RB</i></span><span>Comprar y usar en el momento (no ocupa espacio).</span>
+<span class="k"><kbd>F</kbd></span><span class="m"><i class="g g-gat">LB</i></span><span>Lanzar la moneda sobre un objeto del mostrador.</span>
+</div>
+<figure class="captura">
+<img src="img/comprar.webp" alt="Un consumible flotando sobre el mostrador con las opciones E Comprar y Q Comprar y usar, y su tarjeta con precio" loading="lazy" width="960" height="440">
+<figcaption>Mostrador: al mirar un objeto aparecen sus opciones y su tarjeta (tipo, efecto y precio en fragmentos).</figcaption>
+</figure>
+<h3>La tienda de la unidad</h3>
+<p class="txt">Habla con la TV (<kbd>E</kbd> <i class="g g-y">Y</i>) para abrir su tienda. Tiene tres pestañas, que se eligen con <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>:</p>
+<ul class="puntos">
+<li><b>Mercancía:</b> lo que se puede comprar.</li>
+<li><b>Tus cosas:</b> tus objetos. Aquí <kbd>X</kbd> <i class="g g-x">X</i> vende el elegido.</li>
+<li><b>Platicar.</b></li>
+</ul>
+<div class="atajos">
+<span class="k"><kbd>W A S D</kbd> <kbd>←↑→↓</kbd></span><span class="m"><i class="g g-pad"></i></span><span>Moverse entre objetos.</span>
+<span class="k"><kbd>E</kbd> <kbd>ENTER</kbd></span><span class="m"><i class="g g-a">A</i></span><span>Comprar el elegido.</span>
+<span class="k"><kbd>F</kbd> · <kbd>Q</kbd></span><span class="m"><i class="g g-gat">LB</i> <i class="g g-gat">RB</i></span><span>Moneda · comprar y usar, igual que en el mostrador.</span>
+<span class="k"><kbd>ESC</kbd> <kbd>TAB</kbd></span><span class="m"><i class="g g-b">B</i></span><span>Volver.</span>
+</div>
+<figure class="captura">
+<img src="img/tienda.webp" alt="La tienda de la TV con siete objetos colgando sobre el mostrador, las pestañas Mercancía, Tus cosas y Platicar, y la ficha del objeto elegido" loading="lazy" width="800" height="450">
+<figcaption>Arriba, las pestañas. Abajo, la ficha del objeto elegido y su precio. Arriba a la derecha, tus fragmentos.</figcaption>
+</figure>
+</section>
+
+<!-- 05 -->
+<section class="seccion" id="objetos">
+<h2><span class="num">05</span> Objetos y consumibles</h2>
+<div class="atajos">
+<span class="k"><kbd>TAB</kbd></span><span class="m"><i class="g g-view"></i></span><span>Tus objetos: ordenarlos, venderlos y leer qué hace cada uno. El mouse se suelta mientras está abierto.</span>
+<span class="k"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></span><span class="m"><i class="g g-pad"></i></span><span>Usar un consumible. Con mando, la cruceta: <b>← 1 · → 2 · ↑ 3 · ↓ 4</b>.</span>
+</div>
+<ul class="puntos">
+<li><b>Objetos pasivos</b> (arriba a la izquierda): 5 espacios. Funcionan solos mientras los cargas; si tienes varias copias del mismo, se suman.</li>
+<li><b>Consumibles</b> (abajo a la derecha): se gastan al usarlos. Algunos objetos cambian cuántos espacios tienes de cada tipo.</li>
+<li><b>Mochila:</b> lo que cargas y tus fragmentos <b>pasan contigo de un nivel a otro</b>. Si reinicias el mismo nivel (al morir o manteniendo <kbd>R</kbd>), vuelves con lo que tenías al entrar.</li>
+<li><b>Enciclopedia</b> (menú principal o pausa): cada objeto que has visto, girando, con su ficha completa.</li>
+</ul>
+</section>
+
+<!-- 06 -->
+<section class="seccion" id="musica">
+<h2><span class="num">06</span> Reproductor de música</h2>
+<figure class="captura">
+<img src="img/reproductor.webp" alt="Un reproductor MP3 sostenido frente a la cámara, con los controles A D Modo, W S Elegir, Enter Tocar, Espacio Pausa y M Salir abajo" loading="lazy" width="960" height="440">
+<figcaption>Mientras el reproductor está abierto no te mueves; las teclas aparecen debajo.</figcaption>
+</figure>
+<div class="atajos">
+<span class="k"><kbd>M</kbd></span><span class="m"></span><span>Sacar o guardar el reproductor (también <kbd>ESC</kbd>).</span>
+<span class="k"><kbd>A</kbd> <kbd>D</kbd></span><span class="m"></span><span>Cambiar entre <b>JUEGO</b> (la música del nivel) y <b>PLAYLIST</b> (tus canciones).</span>
+<span class="k"><kbd>W</kbd> <kbd>S</kbd></span><span class="m"></span><span>Elegir canción (o la rueda del mouse).</span>
+<span class="k"><kbd>ENTER</kbd> <kbd>E</kbd></span><span class="m"></span><span>Reproducir (o clic).</span>
+<span class="k"><kbd>ESPACIO</kbd></span><span class="m"></span><span>Pausa.</span>
+</div>
+<p class="txt">Para escuchar tu propia música, pon archivos <b>.mp3</b>, <b>.ogg</b> o <b>.wav</b> en la carpeta <code>Musica</code> que está junto al juego (ver el esquema de la sección 07). El título y el artista salen de las etiquetas del archivo, o de su nombre si se llama <code>Artista - Título.mp3</code>.</p>
+</section>
+
+<!-- 07 -->
+<section class="seccion" id="pausa">
+<h2><span class="num">07</span> Pausa y guardado</h2>
+<div class="atajos">
+<span class="k"><kbd>ESC</kbd></span><span class="m"><i class="g g-menu"></i></span><span>Pausa. A la derecha ves, girando, los objetos que llevas; puedes pasar a ellos para leer su ficha.</span>
+<span class="k"><kbd>ESPACIO</kbd> <kbd>ESC</kbd></span><span class="m"><i class="g g-a">A</i></span><span>Saltar un video.</span>
+</div>
+<figure class="captura">
+<img src="img/pausa.webp" alt="Menú de pausa con Continuar, Enciclopedia, Controles, Opciones, Menú principal y Salir del juego, y los objetos del jugador a la derecha" loading="lazy" width="960" height="440">
+<figcaption>Pausa: Continuar, Enciclopedia, Controles (la lista de todas las teclas), Opciones, Menú principal y Salir.</figcaption>
+</figure>
+<p class="txt">La partida <b>se guarda sola</b> en los puntos de guardado, al terminar una arena y, en el campus, cada cierto tiempo. <b>Continuar</b>, en el menú principal, te regresa al último. Antes de salir, el juego te pide confirmar.</p>
+<p class="txt">Hay tres ranuras de partida: <b>Archivo 1</b>, <b>Archivo 2</b> y <b>Archivo 3</b>. Cada una es una copia distinta del sujeto.</p>
+
+<!-- bloque "intruso": aparece como una inserción en verde, ajena al documento -->
+<div class="inserto" role="note" aria-label="Archivos externos">
+<p class="inserto-cab">▒░ archivos_externos.txt ░▒</p>
+<p>Algunos archivos se consiguen <b>fuera del juego</b>. Para usarlos, ponlos en la carpeta de la ranura donde los quieres:</p>
+<pre class="arbol">
+<span class="dir">LYO/</span>              <span class="c">← la carpeta donde está el juego</span>
+├── LYO.exe
+├── <span class="dir">Musica/</span>       <span class="c">← tus canciones (sección 06)</span>
+└── <span class="dir">Archivos/</span>
+    ├── <span class="dir">Archivo 1/</span>  <span class="c">← solo cuenta en la ranura Archivo 1</span>
+    ├── <span class="dir">Archivo 2/</span>
+    └── <span class="dir">Archivo 3/</span></pre>
+<ol>
+<li>Las carpetas <code>Archivos/Archivo N</code> se crean solas la primera vez que abres el menú del juego.</li>
+<li>Copia el archivo dentro de la carpeta con el <b>mismo nombre que la ranura</b> de tu partida.</li>
+<li>No hace falta cerrar el juego: lo nota mientras juegas.</li>
+<li>No lo abras para cambiarlo. Si su contenido cambia, deja de servir. El nombre sí puede cambiar.</li>
+<li>Un archivo en <code>Archivo 1</code> no hace nada en <code>Archivo 2</code>. Cada copia necesita el suyo.</li>
+</ol>
 </div>
 </section>
 
-<section class="seccion">
-<h2><span class="num">05</span> Con mando</h2>
-<p class="txt">Se puede usar un mando de Xbox, de PlayStation o cualquier mando genérico. Los botones que aparecen en pantalla cambian según lo último que tocaste.</p>
+<!-- 08 -->
+<section class="seccion" id="mando">
+<h2><span class="num">08</span> Con mando</h2>
+<p class="txt">Se puede usar un mando de Xbox, de PlayStation o cualquier mando genérico. Los botones que aparecen en pantalla cambian según lo último que tocaste: si mueves el mouse, verás teclas; si tocas el mando, verás botones.</p>
+
+<figure class="fig ancha mando-fig">
+<div class="mando-scroll">
+<svg viewBox="0 0 900 330" role="img" aria-label="Esquema del mando con lo que hace cada botón">
+<g transform="translate(130 0)">
+<!-- cuerpo -->
+<path d="M190 92 Q320 72 450 92 Q520 100 548 170 Q578 250 548 282 Q520 300 488 262 L452 220 Q320 206 188 220 L152 262 Q120 300 92 282 Q62 250 92 170 Q120 100 190 92 Z" class="cuerpo"/>
+<!-- gatillos y bumpers -->
+<rect x="176" y="34" width="56" height="26" rx="10" class="pieza"/><text x="204" y="52" class="pz-t" text-anchor="middle">LT</text>
+<rect x="408" y="34" width="56" height="26" rx="10" class="pieza"/><text x="436" y="52" class="pz-t" text-anchor="middle">RT</text>
+<rect x="160" y="64" width="80" height="20" rx="9" class="pieza"/><text x="200" y="79" class="pz-t" text-anchor="middle">LB</text>
+<rect x="400" y="64" width="80" height="20" rx="9" class="pieza"/><text x="440" y="79" class="pz-t" text-anchor="middle">RB</text>
+<!-- sticks -->
+<circle cx="190" cy="150" r="26" class="pieza"/><circle cx="190" cy="150" r="14" class="hueco"/>
+<circle cx="390" cy="216" r="26" class="pieza"/><circle cx="390" cy="216" r="14" class="hueco"/>
+<!-- cruceta -->
+<path d="M240 196 h16 v-16 h16 v16 h16 v16 h-16 v16 h-16 v-16 h-16 Z" class="pieza"/>
+<!-- View y Menu -->
+<circle cx="286" cy="150" r="10" class="pieza"/><circle cx="354" cy="150" r="10" class="pieza"/>
+<!-- botones de cara -->
+<circle cx="452" cy="176" r="15" class="bt-a"/><text x="452" y="181" class="bt-t" text-anchor="middle">A</text>
+<circle cx="482" cy="148" r="15" class="bt-b"/><text x="482" y="153" class="bt-t" text-anchor="middle">B</text>
+<circle cx="422" cy="148" r="15" class="bt-x"/><text x="422" y="153" class="bt-t" text-anchor="middle">X</text>
+<circle cx="452" cy="120" r="15" class="bt-y"/><text x="452" y="125" class="bt-t" text-anchor="middle">Y</text>
+<!-- rótulos a la izquierda (terminan en x = 40) -->
+<g class="callout">
+<path d="M286 140 V22 H40"/><text x="-124" y="27">View · objetos</text>
+<path d="M176 47 H40"/><text x="-124" y="52">LT · desviar</text>
+<path d="M160 74 H40"/><text x="-124" y="79">LB · moneda</text>
+<path d="M164 150 H40"/><text x="-124" y="148">stick · moverse</text><text x="-124" y="165" class="sub">pulsarlo: correr</text>
+<path d="M248 220 L210 300 H40"/><text x="-124" y="298">cruceta · consumibles</text><text x="-124" y="315" class="sub">←1  →2  ↑3  ↓4</text>
+</g>
+<!-- rótulos a la derecha (empiezan en x = 600) -->
+<g class="callout der">
+<path d="M354 140 V22 H600"/><text x="764" y="27">Menu · pausa</text>
+<path d="M464 47 H600"/><text x="764" y="52">RT · disparar</text>
+<path d="M480 74 H600"/><text x="764" y="79">RB · comprar y usar</text>
+<path d="M467 120 L520 108 H600"/><text x="764" y="113">Y · interactuar</text>
+<path d="M497 148 H600"/><text x="764" y="153">B · agacharse / volver</text>
+<path d="M430 162 L470 196 H600"/><text x="764" y="194">X · recargar</text><text x="764" y="211" class="sub">mantener: volver al guardado</text>
+<path d="M452 191 L560 246 H600"/><text x="764" y="251">A · saltar / aceptar</text>
+<path d="M416 216 L450 296 H600"/><text x="764" y="294">stick · mirar</text><text x="764" y="311" class="sub">pulsarlo: agacharse</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption>Distribución del mando. Es la misma en cualquier mando: solo cambia el nombre de los botones.</figcaption>
+</figure>
+
 <div class="tabla-mando" role="table" aria-label="Botones del mando">
 <div class="fila-m cab" role="row"><span role="columnheader">Acción</span><span role="columnheader">Xbox</span><span role="columnheader">PlayStation</span></div>
-<div class="fila-m" role="row"><span role="cell">Moverse · mirar</span><span role="cell">Stick izq. · Stick der.</span><span role="cell">Stick izq. · Stick der.</span></div>
-<div class="fila-m" role="row"><span role="cell">Correr</span><span role="cell">L3</span><span role="cell">L3</span></div>
-<div class="fila-m" role="row"><span role="cell">Saltar · aceptar</span><span role="cell">A</span><span role="cell">Cruz</span></div>
-<div class="fila-m" role="row"><span role="cell">Agacharse · deslizarse · volver</span><span role="cell">B o R3</span><span role="cell">Círculo o R3</span></div>
-<div class="fila-m" role="row"><span role="cell">Recargar (mantener: volver)</span><span role="cell">X</span><span role="cell">Cuadrado</span></div>
-<div class="fila-m" role="row"><span role="cell">Interactuar</span><span role="cell">Y</span><span role="cell">Triángulo</span></div>
-<div class="fila-m" role="row"><span role="cell">Disparar · desviar</span><span role="cell">RT · LT</span><span role="cell">R2 · L2</span></div>
-<div class="fila-m" role="row"><span role="cell">Moneda · comprar y usar</span><span role="cell">LB · RB</span><span role="cell">L1 · R1</span></div>
-<div class="fila-m" role="row"><span role="cell">Consumibles 1–4</span><span role="cell">Cruceta</span><span role="cell">Cruceta</span></div>
-<div class="fila-m" role="row"><span role="cell">Objetos · pausa</span><span role="cell">View · Menu</span><span role="cell">Share · Options</span></div>
+<div class="fila-m" role="row"><span role="cell">Moverse · mirar</span><span role="cell"><i class="g g-stick">L</i> <i class="g g-stick">R</i></span><span role="cell">Stick izq. · Stick der.</span></div>
+<div class="fila-m" role="row"><span role="cell">Correr (se queda activo)</span><span role="cell"><i class="g g-stick">L</i> pulsar</span><span role="cell">L3</span></div>
+<div class="fila-m" role="row"><span role="cell">Saltar · aceptar</span><span role="cell"><i class="g g-a">A</i></span><span role="cell">✕ Cruz</span></div>
+<div class="fila-m" role="row"><span role="cell">Agacharse · deslizarse · volver</span><span role="cell"><i class="g g-b">B</i> o <i class="g g-stick">R</i> pulsar</span><span role="cell">○ Círculo o R3</span></div>
+<div class="fila-m" role="row"><span role="cell">Recargar (mantener: volver al guardado)</span><span role="cell"><i class="g g-x">X</i></span><span role="cell">□ Cuadrado</span></div>
+<div class="fila-m" role="row"><span role="cell">Interactuar</span><span role="cell"><i class="g g-y">Y</i></span><span role="cell">△ Triángulo</span></div>
+<div class="fila-m" role="row"><span role="cell">Disparar · desviar</span><span role="cell"><i class="g g-gat">RT</i> <i class="g g-gat">LT</i></span><span role="cell">R2 · L2</span></div>
+<div class="fila-m" role="row"><span role="cell">Moneda · comprar y usar</span><span role="cell"><i class="g g-gat">LB</i> <i class="g g-gat">RB</i></span><span role="cell">L1 · R1</span></div>
+<div class="fila-m" role="row"><span role="cell">Consumibles ←1 · →2 · ↑3 · ↓4</span><span role="cell"><i class="g g-pad"></i></span><span role="cell">Cruceta</span></div>
+<div class="fila-m" role="row"><span role="cell">Objetos · pausa</span><span role="cell"><i class="g g-view"></i> <i class="g g-menu"></i></span><span role="cell">Share · Options</span></div>
 </div>
+
+<div class="par-capturas">
+<figure class="captura">
+<img src="img/aviso_mando.webp" alt="Aviso abajo al centro: Míralo y presiona el botón Y amarillo para tomarlo" loading="lazy" width="960" height="440">
+<figcaption>Con mando, los avisos muestran el botón (aquí, <i class="g g-y">Y</i> para tomar un objeto).</figcaption>
+</figure>
+<figure class="captura">
+<img src="img/controles.webp" alt="Pantalla Controles del juego con la lista de acciones, las teclas y los botones del mando" loading="lazy" width="960" height="440">
+<figcaption>La misma lista está en el juego: menú principal o pausa → <b>Controles</b>.</figcaption>
+</figure>
+</div>
+<p class="txt">En <b>Opciones</b> puedes cambiar la sensibilidad del mando y apagar la vibración.</p>
 <p class="nota nota-mando" role="note">con mando vibra cuando te pegan.<br>a mí también me duele, por si preguntas</p>
 </section>
 
-<section class="seccion">
-<h2><span class="num">06</span> Ciclos</h2>
-<div class="fila">
-<figure class="fig ancha">
-<svg viewBox="0 0 460 120" role="img" aria-label="Cada intento sigue un camino distinto de salas">
-<g class="salas">
-<rect x="20" y="46" width="44" height="30" rx="4"/>
-<rect x="120" y="14" width="44" height="30" rx="4"/><rect x="120" y="78" width="44" height="30" rx="4"/>
-<rect x="220" y="14" width="44" height="30" rx="4"/><rect x="220" y="78" width="44" height="30" rx="4"/>
-<rect x="320" y="46" width="44" height="30" rx="4"/>
-<rect x="400" y="46" width="44" height="30" rx="4" class="sala-x"/>
-</g>
-<path d="M64 61 L120 29 M64 61 L120 93 M164 29 L220 29 M164 93 L220 93 M164 29 L220 93 M264 29 L320 61 M264 93 L320 61 M364 61 L400 61" class="linea"/>
-<text x="422" y="66" class="rotulo" text-anchor="middle">?</text>
-</svg>
-<figcaption>Cada intento es distinto. Lo que pierdes, lo pierdes.</figcaption>
-</figure>
-</div>
-</section>
-
-<section class="seccion">
-<h2><span class="num">07</span> Unidad de estabilización</h2>
+<!-- 09 -->
+<section class="seccion" id="unidad">
+<h2><span class="num">09</span> Unidad de estabilización</h2>
 <div class="ficha">
 <img src="../assets/caras/feliz.webp" alt="La unidad de estabilización: una televisión con cara" class="ficha-img">
 <dl class="datos">
@@ -199,7 +395,6 @@
 </div>
 <p class="nota nota-ficha" role="note">esa soy yo. no soy una "unidad"</p>
 </section>
-
 
 <footer class="pie">
 <p>HX-048 · Fin del documento · Página 1 de 1</p>

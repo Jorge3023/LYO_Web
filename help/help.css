@@ -61,7 +61,7 @@ figcaption { margin-top: 6px; font-size: 14px; color: #4A4E56; }
   .membrete { flex-direction: column; }
 }
 /* atajos de teclado: tecla a la izquierda, qué hace a la derecha */
-.atajos { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; margin: 14px 0 12px; max-width: 40em; font-size: 16px; line-height: 1.45; color: #2E3138; }
+.atajos { display: grid; grid-template-columns: auto auto 1fr; gap: 10px 16px; align-items: center; margin: 14px 0 12px; max-width: 40em; font-size: 16px; line-height: 1.45; color: #2E3138; }
 .atajos kbd { justify-self: start; font: 600 14px 'IBM Plex Mono', monospace; background: #FFFFFF; border: 2px solid #1D1F24; border-bottom-width: 4px; border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
 /* tabla del mando */
 .tabla-mando { display: flex; flex-direction: column; background: #F7F4EC; border: 1px solid #CFC9BB; border-radius: 8px; overflow: hidden; margin: 0 0 12px; }
@@ -73,4 +73,98 @@ figcaption { margin-top: 6px; font-size: 14px; color: #4A4E56; }
   .fila-m { grid-template-columns: 1fr; gap: 2px; }
   .fila-m.cab { display: none; }
   .fila-m span:first-child { font-weight: 700; }
+}
+
+/* ── Revisión 5: índice, capturas, botones del mando, HUD señalado ── */
+h3 { margin: 22px 0 6px; font-size: 18px; font-weight: 800; }
+code { font: 500 14px 'IBM Plex Mono', monospace; background: #E3DED2; padding: 1px 6px; border-radius: 4px; }
+kbd { font: 600 13px 'IBM Plex Mono', monospace; background: #FFFFFF; border: 2px solid #1D1F24; border-bottom-width: 4px; border-radius: 6px; padding: 1px 8px; white-space: nowrap; color: #1D1F24; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; }
+.indice a { font: 500 13px 'IBM Plex Mono', monospace; color: #1D1F24; text-decoration: none; border: 1px solid #B9B4A8; background: #F7F4EC; border-radius: 999px; padding: 5px 12px; }
+.indice a:hover, .indice a:focus-visible { background: #1D1F24; color: #ECE8DE; outline: none; }
+.leyenda-botones { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #4A4E56; max-width: 44em; }
+html { scroll-behavior: smooth; }
+.seccion { scroll-margin-top: 16px; }
+
+/* botones del mando dibujados como en el juego (GlifosMando) */
+.g { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; min-width: 24px; height: 24px; border-radius: 50%; font: 700 12px 'IBM Plex Mono', monospace; font-style: normal; color: #15171B; box-sizing: border-box; }
+.g-a { background: #5DC77A; } .g-b { background: #E0504A; } .g-x { background: #3E8FE2; } .g-y { background: #F2C94C; }
+.g-gat { background: #FFFFFF; border: 2px solid #1D1F24; border-radius: 7px; padding: 0 6px; font-size: 11px; }
+.g-stick { background: #FFFFFF; border: 2px solid #1D1F24; box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 5px #1D1F24; font-size: 11px; }
+.g-pad { width: 24px; background: linear-gradient(#1D1F24,#1D1F24) center/8px 22px no-repeat, linear-gradient(#1D1F24,#1D1F24) center/22px 8px no-repeat; border-radius: 3px; }
+.g-view, .g-menu { background: #FFFFFF; border: 2px solid #1D1F24; }
+.g-view::before { content: ''; width: 9px; height: 7px; border: 1.5px solid #1D1F24; box-shadow: 2px -2px 0 -0.5px #FFFFFF, 2px -2px 0 1px #1D1F24; }
+.g-menu::before { content: ''; width: 10px; height: 8px; background: linear-gradient(#1D1F24,#1D1F24) top/100% 2px no-repeat, linear-gradient(#1D1F24,#1D1F24) center/100% 2px no-repeat, linear-gradient(#1D1F24,#1D1F24) bottom/100% 2px no-repeat; }
+
+/* atajos en tres columnas: tecla · mando · qué hace */
+.atajos { max-width: 46em; }
+.atajos .k, .atajos .m { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-self: start; }
+.atajos .k kbd { border-bottom-width: 4px; }
+.atajos small { font: 12px 'IBM Plex Mono', monospace; color: #6A6E76; }
+
+/* capturas del juego, como fotos pegadas al expediente */
+.captura { margin: 16px 0; background: #1D1F24; padding: 8px 8px 10px; border-radius: 4px; box-shadow: 0 8px 22px rgba(0,0,0,0.22); position: relative; }
+.captura img { display: block; width: 100%; height: auto; border-radius: 2px; image-rendering: auto; }
+.captura figcaption { color: #C9C4B8; font-size: 13.5px; margin-top: 8px; line-height: 1.45; }
+.captura::before { content: ''; position: absolute; top: -8px; left: -14px; width: 70px; height: 18px; background: rgba(236,226,190,0.75); transform: rotate(-24deg); box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+.captura.hud::before { display: none; }
+.par-capturas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.par-capturas .captura { margin: 16px 0 6px; }
+
+/* HUD con números */
+.hud-marco { position: relative; }
+.marca { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; background: #E8559F; color: #FFFFFF; font: 700 13px 'IBM Plex Mono', monospace; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #FFFFFF, 0 2px 6px rgba(0,0,0,0.5); }
+.lista-hud { margin: 14px 0 12px; padding-left: 0; list-style: none; counter-reset: hud; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 15px; line-height: 1.5; color: #2E3138; }
+.lista-hud li { counter-increment: hud; position: relative; padding-left: 34px; }
+.lista-hud li::before { content: counter(hud); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #E8559F; color: #FFFFFF; font: 700 12px 'IBM Plex Mono', monospace; display: flex; align-items: center; justify-content: center; }
+
+/* pasos numerados y viñetas */
+.pasos, .puntos { margin: 14px 0 12px; padding-left: 22px; font-size: 16px; line-height: 1.65; color: #2E3138; max-width: 42em; }
+.pasos li, .puntos li { margin-bottom: 6px; }
+.cargas rect { fill: #1AD9D9; stroke: #1D1F24; stroke-width: 1.5; }
+
+.icono-r { display: flex; gap: 16px; align-items: center; margin: 10px 0; max-width: 42em; }
+.icono-r img { width: 64px; height: 64px; border-radius: 10px; flex: none; }
+.icono-r p { margin: 0; font-size: 15px; line-height: 1.5; color: #2E3138; }
+
+.nota-baile { margin: 2px 0 12px auto; max-width: 240px; text-align: right; transform: rotate(2deg); }
+
+/* inserción "ajena" al documento: verde como las líneas de ??? */
+.inserto { margin: 22px 0 14px; background: #0A0F0C; color: #9FE0B0; border-left: 3px solid #3FBF6A; padding: 16px 20px; font: 14px/1.6 'IBM Plex Mono', monospace; border-radius: 2px; }
+.inserto p { margin: 0 0 10px; }
+.inserto-cab { color: #3FBF6A; letter-spacing: 0.1em; font-size: 12px; }
+.inserto b { color: #D6FFE0; }
+.inserto code { background: #16241B; color: #CFFFDC; }
+.inserto ol { margin: 10px 0 0; padding-left: 22px; }
+.inserto li { margin-bottom: 4px; }
+.arbol { margin: 8px 0 6px; padding: 12px 14px; background: #050806; border: 1px solid #1E3A27; border-radius: 4px; font: 13.5px/1.55 'IBM Plex Mono', monospace; color: #B8E8C4; overflow-x: auto; }
+.arbol .dir { color: #6FF09A; font-weight: 600; }
+.arbol .c { color: #4E8A60; }
+
+/* esquema del mando */
+.mando-fig { margin-bottom: 14px; }
+.mando-fig svg { max-height: none; }
+.mando-scroll { overflow-x: auto; }
+.mando-scroll svg { min-width: 640px; }
+.cuerpo { fill: #FFFFFF; stroke: #1D1F24; stroke-width: 2.5; }
+.pieza { fill: #F7F4EC; stroke: #1D1F24; stroke-width: 2; }
+.hueco { fill: none; stroke: #1D1F24; stroke-width: 1.5; }
+.pz-t { font: 700 12px 'IBM Plex Mono', monospace; fill: #1D1F24; }
+.bt-a { fill: #5DC77A; } .bt-b { fill: #E0504A; } .bt-x { fill: #3E8FE2; } .bt-y { fill: #F2C94C; }
+.bt-a, .bt-b, .bt-x, .bt-y { stroke: #1D1F24; stroke-width: 1.5; }
+.bt-t { font: 700 13px 'IBM Plex Mono', monospace; fill: #15171B; }
+.callout path { fill: none; stroke: #8A8E96; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.callout text { font: 600 13.5px 'IBM Plex Mono', monospace; fill: #1D1F24; }
+.callout text.sub { font: 400 11.5px 'Hanken Grotesk', sans-serif; fill: #5A5E66; }
+.callout.der text { text-anchor: end; }
+.fila-m .g { margin-right: 2px; }
+
+@media (max-width: 720px) {
+  .par-capturas, .lista-hud { grid-template-columns: 1fr; }
+  .nota-baile { margin-left: 0; text-align: left; }
+}
+@media (max-width: 560px) {
+  .atajos { grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .atajos > span:nth-child(3n) { grid-column: 1 / -1; margin: 0 0 8px; }
+  .marca { width: 18px; height: 18px; font-size: 11px; }
 }

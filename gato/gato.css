@@ -1,0 +1,38 @@
+html, body { margin: 0; min-height: 100%; background: #050608; }
+body { min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: Consolas, 'Cascadia Mono', 'Lucida Console', monospace; color: #9AA3B2; }
+.pantalla { width: min(640px, calc(100% - 32px)); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 0; }
+.marco { position: relative; width: 100%; aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 50% 45%, #14161C 0%, #08090C 70%); border: 1px solid #2C2C3A; border-radius: 18px; overflow: hidden; box-shadow: inset 0 0 80px rgba(0,0,0,0.9); }
+.marco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 3px); }
+.gato, .marco video { position: absolute; inset: 8% 10%; width: 80%; height: 84%; }
+.marco video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ruido { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.18) 0 1px, transparent 1px 2px); mix-blend-mode: screen; }
+.marco.falla .ruido { opacity: 1; }
+.marco.falla .gato { transform: translateX(6px) skewX(-4deg); filter: drop-shadow(-4px 0 rgba(230,38,38,0.7)) drop-shadow(4px 0 rgba(26,217,217,0.7)); }
+
+/* el gato */
+.cuerpo { fill: #1B1D24; stroke: #3A3E4A; stroke-width: 2; stroke-linejoin: round; }
+.sombra { fill: rgba(0,0,0,0.6); }
+.pata { stroke: #3A3E4A; stroke-width: 2; }
+.cola-l { fill: none; stroke: #1B1D24; stroke-width: 16; stroke-linecap: round; }
+.cola { transform-origin: 214px 248px; animation: cola 2.6s ease-in-out infinite; }
+.ojo { fill: #5FE3E3; }
+.pupila { fill: #050608; }
+.ojos { transform-origin: 160px 102px; animation: parpadeo 5s infinite; }
+.nariz { fill: #E8559F; }
+.bigote { stroke: #6A6E7A; stroke-width: 1.5; fill: none; }
+.cabeza { transform-origin: 160px 140px; animation: cabeza 7s ease-in-out infinite; }
+.oreja-d { transform-origin: 190px 80px; animation: oreja 9s infinite; }
+.gato.rojo .ojo { fill: #E62626; }
+
+@keyframes cola { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+@keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes cabeza { 0%, 40%, 100% { transform: rotate(0deg); } 50%, 70% { transform: rotate(-7deg); } }
+@keyframes oreja { 0%, 80%, 84%, 100% { transform: rotate(0deg); } 82% { transform: rotate(10deg); } }
+
+.pie { margin: 0; font-size: 14px; letter-spacing: 0.04em; color: #5C6670; }
+.volver { margin: 0; font-size: 14px; }
+.volver a { color: #E0EBE6; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cola, .ojos, .cabeza, .oreja-d { animation: none; }
+}

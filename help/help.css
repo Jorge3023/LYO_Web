@@ -60,3 +60,17 @@ figcaption { margin-top: 6px; font-size: 14px; color: #4A4E56; }
   .nota-ficha { margin-left: 0; }
   .membrete { flex-direction: column; }
 }
+/* atajos de teclado: tecla a la izquierda, qué hace a la derecha */
+.atajos { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; margin: 14px 0 12px; max-width: 40em; font-size: 16px; line-height: 1.45; color: #2E3138; }
+.atajos kbd { justify-self: start; font: 600 14px 'IBM Plex Mono', monospace; background: #FFFFFF; border: 2px solid #1D1F24; border-bottom-width: 4px; border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
+/* tabla del mando */
+.tabla-mando { display: flex; flex-direction: column; background: #F7F4EC; border: 1px solid #CFC9BB; border-radius: 8px; overflow: hidden; margin: 0 0 12px; }
+.fila-m { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; padding: 9px 14px; border-top: 1px solid #DDD7C9; font-size: 15px; color: #2E3138; }
+.fila-m.cab { border-top: 0; background: #E3DED2; font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: 0.08em; color: #5A5E66; text-transform: uppercase; }
+.fila-m span:not(:first-child) { font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+.nota-mando { margin: 4px 0 14px 32px; transform: rotate(-2deg); }
+@media (max-width: 560px) {
+  .fila-m { grid-template-columns: 1fr; gap: 2px; }
+  .fila-m.cab { display: none; }
+  .fila-m span:first-child { font-weight: 700; }
+}

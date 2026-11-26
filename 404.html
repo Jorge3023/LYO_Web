@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#050608">
 <title>LYO — Señal perdida</title>
 <script>
-  // GitHub Pages distingue mayúsculas: /Terminal, /Help, /Ayuda... terminan aquí y se mandan a la subpágina real
+  // GitHub Pages distingue mayúsculas: /Terminal, /Help, /Ayuda, /Gato... terminan aquí y se mandan a la subpágina real
   (function () {
     var p = location.pathname;
     var m = p.match(/^\/lyo_web\//i);
     var base = m ? p.slice(0, m[0].length) : '/';
     var resto = p.slice(base.length).replace(/\/+$/, '').toLowerCase();
-    var rutas = { 'terminal': 'terminal/', 'help': 'help/', 'ayuda': 'help/' };
+    var rutas = { 'terminal': 'terminal/', 'help': 'help/', 'ayuda': 'help/', 'gato': 'gato/', 'cat': 'gato/' };
     var clave = resto.replace(/\/index\.html$/, '');
     if (rutas[clave]) location.replace('/LYO_Web/' + rutas[clave]);
   })();

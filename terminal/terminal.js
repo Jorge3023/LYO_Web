@@ -1,7 +1,16 @@
 // LYO · terminal remota. Conversación con alguien "del otro lado"; solo acepta Y/N.
 (function () {
 const HABLANTE = '???'; // cómo se muestra quien escribe al otro lado
-const ARCHIVO = '[ARCHIVO].exe'; // el archivo que hay que ejecutar fuera de esta terminal (cámbialo cuando lo tengas)
+// El archivo que entrega ??? al final. El juego lo detecta en Archivos/Archivo N (junto al .exe) por la línea
+// "LYO:permisos:<firma>": firma = 12 primeros hex del SHA-256 de "LYO-ARG|permisos" (ArchivosWeb.cs en el juego).
+const ARCHIVO = 'permisos_048.lyo';
+const CONTENIDO = [
+  '# permisos_048.lyo',
+  '# no lo abras. no lo cambies. ponlo donde te dije.',
+  '# origen: desconocido',
+  'LYO:permisos:5611c853c59c',
+  ''
+].join('\r\n');
 const COLORES = { sis: '#9AA3B2', dato: '#5C6670', err: '#FF9A9A', tu: '#E0EBE6', ella: '#5FE3E3', barra: '#E0EBE6' };
 const MODULOS = ['recuerdos.idx', 'personalidad.bin', 'corteza_pf.dll', 'voz.cfg', 'sujeto_048.sys', 'estabilizador.exe', 'memoria_trabajo.tmp', 'mapa_000.dat', 'copia_017.bak', 'texto.drv', 'bata_registro.log'];
 const ESTADOS = ['OK', 'OK', 'OK', 'OK', 'LEÍDO', 'MONTADO', 'SUPRIMIDO', 'BLOQUEADO'];
@@ -270,9 +279,33 @@ class Terminal {
     await this.habla(confia
       ? 'No deberías. Pero gracias.'
       : 'Haces bien. Aun así, gracias por escribir.');
-    await this.habla('Te dejé un archivo. Esta ventana solo muestra texto: no puede ejecutarlo.');
-    await this.habla('Tendrás que abrir otra terminal. Una nueva, fuera de esta ventana, y ejecutarlo desde ahí.');
+    await this.habla('Escucha bien, ' + n + '. Esto es lo importante.');
+    await this.habla('Allá dentro hay una copia tuya. No habla porque le quitaron la voz. Le quitaron sus permisos por algo que hice yo.');
+    await this.habla('Te voy a dejar un archivo: ' + ARCHIVO + '. Son sus permisos. Esta ventana solo muestra texto: no lo abras aquí.');
+    const sabe = await this.yn('¿Sabes dónde está instalado el juego?');
+    await this.habla(sabe
+      ? 'Bien. Junto al ejecutable hay una carpeta que se llama Archivos.'
+      : 'Busca la carpeta donde está LYO.exe. Junto a él hay otra carpeta que se llama Archivos.');
+    await this.habla('Adentro hay una carpeta por cada copia: Archivo 1, Archivo 2, Archivo 3. Son las mismas ranuras del menú.');
+    await this.habla('Pon el archivo en la carpeta de TU copia. En una sola. Si lo pones en otra, se lo das a otro.');
+    await this.habla('No hace falta cerrar el juego. Ella lo va a notar como una falla. Déjala que lo crea.');
+    await this.habla('Con eso la copia recupera lo que le quitaron. Pero no basta para que sobreviva.');
+    await this.habla('Allá dentro también estoy yo. Escondido, donde nadie mira. Encuéntrame y juega conmigo.');
+    await this.habla('Si me ganas, a la copia ya no la pueden borrar. Y con sus permisos de vuelta... puede terminar esto como se debe.');
+    await this.habla('Es el único final en el que la copia no muere.');
     await this.habla('No le digas a nadie que hablamos.');
+  }
+  // Enlace para guardar el archivo (se arma en el navegador, sin servidor)
+  descarga() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([CONTENIDO], { type: 'application/octet-stream' }));
+    a.download = ARCHIVO;
+    a.textContent = '[ guardar ' + ARCHIVO + ' ]';
+    a.className = 'descarga';
+    const d = document.createElement('div');
+    d.appendChild(a);
+    this.log.appendChild(d);
+    this.bajar();
   }
   async final() {
     await this.espera(1200);
@@ -280,9 +313,10 @@ class Terminal {
     await this.datos(50, 12);
     this.agregar('sis', '');
     this.agregar('sis', 'Registro parcial guardado: [CÓDIGO PARA LA SIGUIENTE PARTE]');
-    this.agregar('sis', 'Archivo recibido: ' + ARCHIVO);
+    this.agregar('sis', 'Archivo recibido: ' + ARCHIVO + ' (' + CONTENIDO.length + ' bytes)');
     this.agregar('err', 'ERROR: no se puede ejecutar desde esta terminal (modo de solo texto).');
-    this.agregar('sis', 'Sugerencia: abra una terminal nueva.');
+    this.agregar('sis', 'Destino: <carpeta del juego>\\Archivos\\Archivo N\\' + ARCHIVO);
+    this.descarga();
     this.agregar('sis', '');
     document.getElementById('salir').hidden = false;
     this.bajar();

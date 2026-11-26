@@ -125,14 +125,24 @@
     'Consejo del día: sigue bajando.',
     '¿Leíste los términos y condiciones? Yo tampoco.',
     'Estoy aquí para ayudarte. Eso me dijeron que dijera.',
-    'Si ves a alguien con bata, no le digas que me viste.'
+    'Si ves a alguien con bata, no le digas que me viste.',
+    // secretos: la página y el juego esconden cosas
+    'Esta página y el juego ocultan más de lo que piensas. Descubre todos los secretos... si es que puedes.',
+    'No todo lo que hay aquí se ve a simple vista.',
+    'Hay cosas escondidas en el juego que ni yo he encontrado. Y yo vivo ahí.',
+    // el gato
+    '¿Viste al gato? Se me ha perdido.',
+    'Si buscas al gato, dirígete a /Gato.'
   ];
   var FRASES_SOLA = [
     '¿Sigues ahí?',
     'Llevas un rato leyendo. Me gusta.',
     '¿Quieres que te cuente un secreto? ...todavía no.',
     'Tengo una pregunta. Escríbela en los comentarios.',
-    'A veces escucho pasos. Debe ser el ventilador.'
+    'A veces escucho pasos. Debe ser el ventilador.',
+    'Oye... ¿has visto un gato por aquí?',
+    'Algunas puertas solo se abren si escribes la dirección correcta.',
+    'El juego guarda más de lo que enseña. Igual que yo.'
   ];
   function ladoGlobo() {
     if (!globo || !caja) return;
@@ -184,6 +194,15 @@
         decir('¡Hola! Soy tu asistente. Puedes arrastrarme a donde quieras.', { cara: 'feliz' });
         try { sessionStorage.setItem('lyo_saludo', '1'); } catch (e) {}
       }, 3500);
+    }
+    // si ya fue a /gato (la subpágina deja la marca), la TV lo nota una sola vez
+    var vioGato = false, agradecio = false;
+    try { vioGato = localStorage.getItem('lyo_gato') === '1'; agradecio = localStorage.getItem('lyo_gato_gracias') === '1'; } catch (e) {}
+    if (vioGato && !agradecio) {
+      setTimeout(function () {
+        decir('¡Encontraste al gato! Ya no se va a perder... creo.', { cara: 'feliz' });
+        try { localStorage.setItem('lyo_gato_gracias', '1'); } catch (e) {}
+      }, yaSaludo ? 3000 : 11000);
     }
     var ultimoUso = Date.now();
     ['scroll', 'pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { ultimoUso = Date.now(); }, { passive: true }); });
@@ -422,9 +441,12 @@
       if (!v) return;
       var k = v.toLowerCase().replace(/\.exe$/, '');
       linea('C:\\LYO\\sujeto_048>' + v);
-      if (k === 'terminal') {
+      if (k === 'terminal' || k === '/terminal') {
         linea('Abriendo línea remota...');
         setTimeout(function () { location.href = 'terminal/'; }, 600);
+      } else if (k === 'gato' || k === '/gato' || k === 'cat') {
+        linea('Buscando...');
+        setTimeout(function () { location.href = 'gato/'; }, 600);
       } else if (k === 'ayuda' || k === 'help') {
         ['estado.exe', 'recuerdos.exe', 'escaner.exe', 'voz.exe', 'texto.exe'].forEach(linea);
       } else if (k === 'cls' || k === 'clear') {

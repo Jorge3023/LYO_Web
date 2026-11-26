@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050608">
+<meta name="robots" content="noindex">
+<title>LYO — Gato</title>
+<link rel="icon" href="../assets/caras/sorpresa.webp" type="image/webp">
+<link rel="stylesheet" href="gato.css">
+</head>
+<body>
+<!-- /gato: el gato que la chica TV perdió. Si se pone un video "gato.mp4" en esta carpeta, se muestra en lugar de la
+     animación (gato.js lo intenta cargar; si no existe, se queda el dibujo). -->
+<main class="pantalla crt">
+<div class="marco">
+<svg id="dibujo" class="gato" viewBox="0 0 320 300" role="img" aria-label="Un gato negro sentado que mueve la cola">
+<ellipse cx="160" cy="276" rx="92" ry="10" class="sombra"/>
+<g class="cola"><path d="M214 248 C270 246 290 206 272 168 C262 148 276 126 292 132" class="cola-l"/></g>
+<path d="M102 268 C92 220 104 172 138 152 L182 152 C216 172 228 220 218 268 Z" class="cuerpo"/>
+<path d="M128 268 v-26 M192 268 v-26" class="pata"/>
+<g class="cabeza">
+<path d="M112 92 L118 40 L148 70 Z" class="cuerpo oreja-i"/>
+<path d="M208 92 L202 40 L172 70 Z" class="cuerpo oreja-d"/>
+<ellipse cx="160" cy="104" rx="56" ry="48" class="cuerpo"/>
+<g class="ojos">
+<ellipse cx="138" cy="102" rx="10" ry="12" class="ojo"/>
+<ellipse cx="182" cy="102" rx="10" ry="12" class="ojo"/>
+<ellipse cx="138" cy="102" rx="2.5" ry="9" class="pupila"/>
+<ellipse cx="182" cy="102" rx="2.5" ry="9" class="pupila"/>
+</g>
+<path d="M155 122 h10 l-5 6 z" class="nariz"/>
+<path d="M118 126 h-30 M118 132 l-28 8 M202 126 h30 M202 132 l28 8" class="bigote"/>
+</g>
+</svg>
+<div aria-hidden="true" class="ruido"></div>
+</div>
+<p class="pie">la satisfacción lo trajo de vuelta.</p>
+<p class="volver"><a href="../">[ volver ]</a></p>
+</main>
+<script src="gato.js"></script>
+</body>
+</html>

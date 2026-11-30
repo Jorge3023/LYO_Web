@@ -76,21 +76,54 @@
 
 <main class="r-main" style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:56px">
 
-<!-- Tráiler y capturas -->
-<section aria-label="Tráiler y capturas" style="display:flex;flex-direction:column;gap:12px">
-<div style="position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:rgba(20,20,28,0.9);border:1px solid #2C2C3A;display:flex;align-items:center;justify-content:center">
-<div aria-hidden="true" class="scan" style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 4px)"></div>
-<button type="button" aria-label="Reproducir tráiler" style="position:relative;display:flex;align-items:center;gap:14px;background:var(--acento);color:#0B0B10;border:0;font-family:inherit;font-weight:800;font-size:18px;padding:16px 28px;border-radius:999px;cursor:pointer">
-<svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17l15-8.5z" fill="#0B0B10"/></svg>
-Ver tráiler [VIDEO]
-</button>
+<!-- Capturas (cambian solas cada pocos segundos) -->
+<section aria-label="Capturas" id="galeria" style="display:flex;flex-direction:column;gap:12px">
+<style>
+#galeria .gal-grande{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#05060A;border:1px solid #2C2C3A}
+#galeria .gal-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+#galeria .gal-img.on{opacity:1}
+#galeria .gal-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(72px,18%),1fr));gap:8px}
+#galeria .gal-mini{padding:0;border:2px solid #2C2C3A;border-radius:6px;overflow:hidden;background:#05060A;cursor:pointer;aspect-ratio:16/9;opacity:.6;transition:opacity .2s,border-color .2s}
+#galeria .gal-mini img{width:100%;height:100%;object-fit:cover;display:block}
+#galeria .gal-mini.on,#galeria .gal-mini:hover{opacity:1;border-color:var(--acento)}
+@media (prefers-reduced-motion:reduce){#galeria .gal-img{transition:none}}
+</style>
+<div class="gal-grande">
+<img src="assets/capturas/campo.jpg" alt="Campus de la universidad" class="gal-img on" draggable="false">
+<img src="assets/capturas/noche.jpg" alt="El campus de noche" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/vestibulo.jpg" alt="Vestíbulo de un edificio" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/oxxo.jpg" alt="Calle del OXXO de noche" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/tienda_oxxo.jpg" alt="Dentro del OXXO" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/backrooms.jpg" alt="Pasillo de los Backrooms" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/oleadas.jpg" alt="Un enemigo en las oleadas" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/laberinto.jpg" alt="Pasillo azul del laberinto" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/banos.jpg" alt="Los baños" class="gal-img" loading="lazy" draggable="false">
+<img src="assets/capturas/azoteas.jpg" alt="Azoteas al atardecer" class="gal-img" loading="lazy" draggable="false">
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px">
-<img src="assets/capturas/campo.jpg" alt="Campus de la universidad" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #2C2C3A;display:block">
-<img src="assets/capturas/oxxo.jpg" alt="Calle del OXXO de noche" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #2C2C3A;display:block">
-<img src="assets/capturas/backrooms.jpg" alt="Pasillo de los Backrooms" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #2C2C3A;display:block">
-<img src="assets/capturas/oleadas.jpg" alt="Un enemigo en las oleadas" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #2C2C3A;display:block">
+<div class="gal-minis">
+<button type="button" class="gal-mini on" data-i="0" aria-label="Campus de la universidad"><img src="assets/capturas/campo.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="1" aria-label="El campus de noche"><img src="assets/capturas/noche.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="2" aria-label="Vestíbulo de un edificio"><img src="assets/capturas/vestibulo.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="3" aria-label="Calle del OXXO de noche"><img src="assets/capturas/oxxo.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="4" aria-label="Dentro del OXXO"><img src="assets/capturas/tienda_oxxo.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="5" aria-label="Pasillo de los Backrooms"><img src="assets/capturas/backrooms.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="6" aria-label="Un enemigo en las oleadas"><img src="assets/capturas/oleadas.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="7" aria-label="Pasillo azul del laberinto"><img src="assets/capturas/laberinto.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="8" aria-label="Los baños"><img src="assets/capturas/banos.jpg" alt="" loading="lazy" draggable="false"></button>
+<button type="button" class="gal-mini" data-i="9" aria-label="Azoteas al atardecer"><img src="assets/capturas/azoteas.jpg" alt="" loading="lazy" draggable="false"></button>
 </div>
+<script>
+(function(){
+  var g=document.getElementById('galeria'); if(!g) return;
+  var im=g.querySelectorAll('.gal-img'), mi=g.querySelectorAll('.gal-mini'), n=im.length, k=0, t=null;
+  function ir(i){ im[k].classList.remove('on'); mi[k].classList.remove('on'); k=(i+n)%n; im[k].classList.add('on'); mi[k].classList.add('on'); }
+  function arrancar(){ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return; clearInterval(t); t=setInterval(function(){ir(k+1);},4500); }
+  mi.forEach(function(b){ b.addEventListener('click',function(){ ir(+b.dataset.i); arrancar(); }); });
+  g.addEventListener('mouseenter',function(){ clearInterval(t); });
+  g.addEventListener('mouseleave',arrancar);
+  arrancar();
+})();
+</script>
 </section>
 
 <!-- Acerca de -->
@@ -181,7 +214,7 @@ Ver tráiler [VIDEO]
 <div style="display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:center">
 <span style="color:#9AA3B2">Estado</span><span>En desarrollo</span>
 <span style="color:#9AA3B2">Plataformas</span><span>Windows</span>
-<span style="color:#9AA3B2">Autor</span><span>[Tu nombre]</span>
+<span style="color:#9AA3B2">Autor</span><span><a href="https://github.com/Jorge3023" target="_blank" rel="noopener" style="color:var(--acento);text-decoration:none;font-weight:700">Jorge</a> y <a href="https://github.com/KPI00" target="_blank" rel="noopener" style="color:var(--acento);text-decoration:none;font-weight:700">Nico</a></span>
 <span style="color:#9AA3B2">Género</span><span>Acción</span>
 <span style="color:#9AA3B2">Historia</span><span role="img" aria-label="Información oculta" style="display:block;height:14px;border-radius:3px;background:#242432;max-width:150px"></span>
 <span style="color:#9AA3B2">Duración</span><span>[por definir]</span>
